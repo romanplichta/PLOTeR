@@ -214,10 +214,10 @@ PLOTeR = function (){
                                                                     ),
 
                                                                     fluidRow(
-                                                                      column(12,downloadButton("bar2","Export data", style = "width:100%;"))
+                                                                      column(12,htmltools::tagAppendAttributes(downloadButton("bar2","Export data", style = "width:100%;"), role = "button", onclick = "event.stopPropagation();"))
                                                                     ),
                                                                     fluidRow(
-                                                                      column(12,downloadButton("export_plot_btn", "Export plot", style = "width:100%;"))
+                                                                      column(12,htmltools::tagAppendAttributes(downloadButton("export_plot_btn", "Export plot", style = "width:100%;"), role = "button", onclick = "event.stopPropagation();"))
                                                                     )
                                                  )),
                                                  div(style = "width: 5px;"),
