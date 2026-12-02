@@ -70,7 +70,7 @@ PLOTeR = function (){
                          type="text/css", ".inline label{ display: table-cell; text-align: center; vertical-align: middle; }
                                    .inline .form-group { display: table-row;}")),
 
-    navbarPage(paste0("PLOTeR ", "1.1.2"), position = "fixed-top",
+    navbarPage(paste0("PLOTeR ", "1.1.3"), position = "fixed-top",
                 id = "navbar",
                     #tabpanel_Data ----
                     tabPanel("Data",
@@ -102,7 +102,7 @@ PLOTeR = function (){
                                              actionButton("bar17", "Subset data", class = "btn-danger"),
                                              actionButton("bar45", "Drop variable", class = "btn-danger"),
                                              selectInput("variable_prim_dat", "Variable:",""),
-                                             uiOutput(outputId = "dynamicInput"),
+                                             # uiOutput(outputId = "dynamicInput"),
                                              align = "center", style = "margin-bottom: 0px;", style = "margin-top: 9px;",style = "margin-left: 10px;")
 
                                # column(12,
@@ -214,10 +214,11 @@ PLOTeR = function (){
                                                                     ),
 
                                                                     fluidRow(
-                                                                      column(12,downloadButton("bar2","Export data", style = "width:100%;"))
+                                                                      column(12,htmltools::tagAppendAttributes(downloadButton("bar2","Export data", style = "width:100%;"), role = "button", onclick = "event.stopPropagation();"))
                                                                     ),
+
                                                                     fluidRow(
-                                                                      column(12,downloadButton("export_plot_btn", "Export plot", style = "width:100%;"))
+                                                                      column(12,htmltools::tagAppendAttributes(downloadButton("export_plot_btn", "Export plot", style = "width:100%;"), role = "button", onclick = "event.stopPropagation();"))
                                                                     )
                                                  )),
                                                  div(style = "width: 5px;"),
@@ -334,7 +335,7 @@ PLOTeR = function (){
                              fluidPage(
                                fluidRow(align = "center",
                                         uiOutput(outputId = 'legend_sizable')),
-                               fluidRow(uiOutput(outputId = "dynamicInput")),
+                               # fluidRow(uiOutput(outputId = "dynamicInput")),
                                fluidRow(uiOutput(outputId = "dynamicInput_upperplot")),
                                fluidRow(uiOutput(outputId = 'dynamicInput_lowerplot')),
                                fluidRow(align = "center",
@@ -421,7 +422,7 @@ PLOTeR = function (){
                                      status = "info",
                                      width = "50%"
                                    ),
-                                   conditionalPanel(condition = "cleaner_levelup_switch == TRUE",
+                                   conditionalPanel(condition = "cleaner_levelup_switch == true",
                                                     column(
                                                       12,
                                                       numericInput(
@@ -429,7 +430,7 @@ PLOTeR = function (){
                                                         "Level over:", value = 1000, min = 100, max = 9000, step = 100
                                                       )
                                                     )),
-                                   conditionalPanel(condition = "rollingwindow_switch == TRUE",
+                                   conditionalPanel(condition = "rollingwindow_switch == true",
                                                     column(
                                                       12,
                                                       numericInput(
@@ -3550,28 +3551,29 @@ observe({
       }
     }
     observeEvent(input$bar10, {
-      if(is.null(input$variable_prim) | is.null(input$.id)) {
-        NULL
-      } else {
+      req(input$variable_prim, input$.id)
         showModal(modalDialog(
           title = "Select method!",
           shinyWidgets::materialSwitch("multiple_switch","Subtract offset across multiple variables", status = "info", value = FALSE),
           br(),
-          conditionalPanel(condition = "input.multiple_switch == false",
-                           selectInput("bar22", "", choices = c("mean", "median", "value"))
-          ),
-          conditionalPanel(condition = "input.bar22 == 'value'",
-                           numericInput("offset_val", "", value = 0, step = 1)
-          ),
-          conditionalPanel(condition = "input.multiple_switch == true",
-                           selectInput("bar23", "Select variables", choices = f(), selected = NULL, multiple = T)
-          ),
+          uiOutput("bar10_dui"),
           easyClose = TRUE,
           footer = tagList(
             modalButton("Cancel"),
             actionButton("ok_bar10", "OK")
           )
         ))
+    })
+    output$bar10_dui <- renderUI({
+      if (isTRUE(input$multiple_switch)) {
+        selectInput("bar23", "Select variables", choices = f(), selected = NULL, multiple = TRUE)
+      } else {
+        tagList(
+          selectInput("bar22", "", choices = c("mean", "median", "set value"), selected = input$bar22 %||% "mean"),
+          if (identical(input$bar22, "set value")) {
+            numericInput("offset_val", "", value = 0, step = 1)
+          }
+        )
       }
     })
     observeEvent(input$ok_bar10, {

@@ -16,27 +16,39 @@ import(shinyjqui)
 import(tibble)
 import(tidyr)
 import(utils)
-importFrom(cowplot,get_legend)
-importFrom(cowplot,get_plot_component)
-importFrom(grid,grid.draw)
-importFrom(grid,grid.newpage)
+importFrom(cowplot,
+  get_legend,
+  get_plot_component
+)
+importFrom(grid,
+  grid.draw,
+  grid.newpage
+)
 importFrom(gridExtra,grid.arrange)
 importFrom(plyr,ldply)
 importFrom(shinyTime,timeInput)
-importFrom(shinyWidgets,dropMenu)
-importFrom(shinyWidgets,dropdownButton)
-importFrom(shinyWidgets,materialSwitch)
-importFrom(shinyWidgets,switchInput)
-importFrom(shinyWidgets,updateMaterialSwitch)
-importFrom(shinyjs,delay)
-importFrom(shinyjs,hidden)
-importFrom(shinyjs,hide)
-importFrom(shinyjs,useShinyjs)
-importFrom(stats,complete.cases)
-importFrom(stats,median)
-importFrom(stats,na.omit)
-importFrom(stats,quantile)
-importFrom(stats,sd)
-importFrom(zoo,na.approx)
-importFrom(zoo,na.locf)
-importFrom(zoo,rollsum)
+importFrom(shinyWidgets,
+  dropMenu,
+  dropdownButton,
+  materialSwitch,
+  switchInput,
+  updateMaterialSwitch
+)
+importFrom(shinyjs,
+  delay,
+  hidden,
+  hide,
+  useShinyjs
+)
+importFrom(stats,
+  complete.cases,
+  median,
+  na.omit,
+  quantile,
+  sd
+)
+importFrom(zoo,
+  na.approx,
+  na.locf,
+  rollsum
+)
